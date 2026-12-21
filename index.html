@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Инженерная графика: шпаргалка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and exact
+   IDEA a drawing sheet: frame, title block, line weights from GOST are the page's own grammar
+   PICTURE a sheet with three views of a part, showing frame, views, line types at once
+   COLOUR white paper, graphite ink, red pencil for traps, drafting blue for projections
+   TYPE PT Sans Narrow bold (GOST-like) + PT Sans
+   LAYOUT laptop: title and plan left, sheet right; phone: title, sheet, plan, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#e8e8e4);--mute:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#d9dbde,#2c3036);--card:light-dark(#f6f7f8,#1a1d21);--red:light-dark(#c8102e,#ff6b70);--blue:light-dark(#1747c9,#86a8ff);--ok:light-dark(#0f7a3d,#57d38c);--okbg:light-dark(#e6f5ec,#123222);--bad:light-dark(#fbe7ea,#3a1a1e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"PT Sans Narrow","PT Sans",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:22px}
+a{color:var(--blue)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.first{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.first{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.lead{font-size:18px;color:var(--mute);margin:14px 0 20px;max-width:34em}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.plan b.t{font:700 15px "PT Sans Narrow",sans-serif;border:1.5px solid var(--ink);border-radius:4px;text-align:center;padding:3px 0;white-space:nowrap}
+.sheet{width:100%;height:auto;display:block}
+.sheet .k{stroke:var(--ink);stroke-width:1.7;fill:none}
+.sheet .t{stroke:var(--ink);stroke-width:.6;fill:none}
+.sheet .d{stroke:var(--ink);stroke-width:.7;fill:none;stroke-dasharray:4 2}
+.sheet .c{stroke:var(--red);stroke-width:.6;fill:none;stroke-dasharray:12 2 1.5 2}
+.sheet text{fill:var(--ink);font:700 7px "PT Sans Narrow",sans-serif}
+.sheet .lab{fill:var(--blue);font-size:8px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav.toc .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-block:8px}
+nav.toc a{font:700 15px "PT Sans Narrow",sans-serif;text-decoration:none;color:var(--ink);padding:6px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+nav.toc a.q{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.part{border-top:1px solid var(--line)}
+.part>.wrap>p{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px}
+.card h3 span{color:var(--mute);font-weight:400;margin-right:6px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.trap{border-left:3px solid var(--red);padding:4px 0 4px 10px;font-size:15px}
+.trap b{color:var(--red)}
+.vid{margin-top:auto;font-size:15px;padding-top:6px}
+.vid a{text-decoration:none;font-weight:700}
+.fig2{width:100%;height:auto;display:block;margin:4px 0}
+.fig2 text{fill:var(--ink);font:13px "PT Sans",sans-serif}
+.fig2 .bl{fill:var(--blue)}
+.fig2 .rd{fill:var(--red)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"PT Sans Narrow",sans-serif;font-size:15px}
+.nw{white-space:nowrap}
+.mono{font-variant-numeric:tabular-nums}
+#quiz{background:var(--card);border-top:1.5px solid var(--ink)}
+.qtop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.meter{flex:1 1 260px;max-width:420px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--ok)}
+.bar .r{background:var(--red)}
+.score{font:700 28px "PT Sans Narrow",sans-serif;white-space:nowrap}
+.qs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.q p.qt{margin:0 0 10px;font-weight:700}
+.q p.qt span{color:var(--mute);font-weight:400;margin-right:6px}
+.opt{display:block;width:100%;text-align:left;font:16px "PT Sans",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.yes{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--bad);border-color:var(--red)}
+.why{font-size:15px;color:var(--mute);margin:8px 0 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 16px "PT Sans Narrow",sans-serif;padding:10px 16px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap first">
+<div>
+<h1>Инженерная графика: всё для теста за один вечер</h1>
+<p class="lead">18 тем из списка преподавателя: в каждой только то, что спрашивают в тестах, и типичная ловушка. В конце тест на 38 вопросов.</p>
+<ol class="plan">
+<li><b class="t">40 м</b><span>Прочитай карточки. Таблицы и схемы важнее текста.</span></li>
+<li><b class="t">30 м</b><span>Если тема не заходит, включи видео по ссылке «▶» в её карточке.</span></li>
+<li><b class="t">20 м</b><span>Пройди <a href="#quiz">тест</a>, потом «Только ошибки», пока не будет 90%+.</span></li>
+</ol>
+</div>
+<svg class="sheet" viewBox="0 0 420 297" role="img" aria-label="Чертёжный лист A3 с тремя видами детали и основной надписью">
+<rect x="0.5" y="0.5" width="419" height="296" class="t"/>
+<rect x="20" y="5" width="395" height="287" class="k"/>
+<path class="k" d="M50 120H170V90H80V30H50Z"/>
+<path class="d" d="M120.5 90V120M144.5 90V120"/>
+<path class="c" d="M132.5 84V126"/>
+<rect x="50" y="140" width="120" height="75" class="k"/>
+<path class="k" d="M80 140V215"/>
+<circle cx="132.5" cy="177.5" r="12" class="k"/>
+<path class="c" d="M114 177.5H151M132.5 159V196"/>
+<rect x="200" y="30" width="75" height="90" class="k"/>
+<path class="d" d="M200 90H275M225.5 90V120M249.5 90V120"/>
+<path class="c" d="M237.5 84V126"/>
+<text class="lab" x="50" y="24">Вид спереди (главный)</text>
+<text class="lab" x="200" y="24">Вид слева</text>
+<text class="lab" x="50" y="230">Вид сверху</text>
+<path class="t" d="M300 60h40M300 80h40M300 100h40"/>
+<path style="stroke:var(--ink);stroke-width:1.7" d="M345 60h50"/>
+<path class="t" d="M345 80h50"/>
+<path class="d" d="M345 100h50"/>
+<path class="c" d="M300 120h95"/>
+<text x="300" y="56">основная</text><text x="300" y="76">тонкая</text><text x="300" y="96">штриховая</text><text x="300" y="116">штрихпунктирная (оси)</text>
+<rect x="230" y="237" width="185" height="55" class="k"/>
+<path class="t" d="M230 248H295M230 259H295M230 270H295M230 281H295M247 237V292M265 237V292"/>
+<path class="k" d="M295 237V292M295 262H415M365 262V292M365 277H415"/>
+<text x="300" y="254" style="font-size:10px">Корпус</text>
+<text x="300" y="285" style="font-size:9px">Сталь 45</text>
+<text x="370" y="273">Масштаб 1:1</text>
+<text x="370" y="288">Учебный лист</text>
+<text class="lab" x="300" y="232">основная надпись</text>
+<text class="lab" x="24" y="290" transform="rotate(-90 24 290)">поле 20 мм для подшивки</text>
+</svg>
+</div>
+</header>
+
+<nav class="toc"><div class="wrap"><a href="#p1">Оформление</a><a href="#p2">Изображения</a><a href="#p3">Резьба</a><a href="#p4">Начерталка</a><a href="#p5">Поверхности</a><a href="#p6">Аксонометрия</a><a class="q" href="#quiz">Тест</a></div></nav>
+
+<section class="band part" id="p1"><div class="wrap">
+<h2>Оформление чертежа</h2>
+<p>Темы 1–2. Это ГОСТы ЕСКД: 2.301 форматы, 2.302 масштабы, 2.303 линии, 2.304 шрифты, 2.306 материалы.</p>
+<div class="grid">
+<article class="card"><h3><span>1</span>Форматы и масштабы</h3>
+<div class="tbl"><table class="mono"><tr><th>Формат</th><th>Размер, мм</th></tr>
+<tr><td>A0</td><td class="nw">841 × 1189</td></tr><tr><td>A1</td><td class="nw">594 × 841</td></tr><tr><td>A2</td><td class="nw">420 × 594</td></tr><tr><td>A3</td><td class="nw">297 × 420</td></tr><tr><td>A4</td><td class="nw">210 × 297</td></tr></table></div>
+<ul>
+<li>Каждый следующий формат — предыдущий, разрезанный пополам. Площадь A0 = 1 м².</li>
+<li>Рамка: слева 20 мм, с остальных сторон 5 мм. Основная надпись в правом нижнем углу.</li>
+<li>Масштабы уменьшения: 1:2, 1:2,5, 1:4, 1:5, 1:10… Увеличения: 2:1, 2,5:1, 4:1, 5:1, 10:1… Натуральный 1:1.</li>
+</ul>
+<p class="trap"><b>Ловушка:</b> в любом масштабе размеры ставят настоящие. Деталь 50 мм в масштабе 1:2 нарисована длиной 25, а подписана «50».</p>
+<p class="vid"><a href="https://www.youtube.com/watch?v=UNhZyJvlK2c">▶ Общие правила оформления чертежей (Дарья Чертёжная)</a></p>
+</article>
+<article class="card"><h3><span>2</span>Линии</h3>
+<svg class="fig2" viewBox="0 0 360 150" aria-hidden="true">
+<g stroke="currentColor" fill="none">
+<path d="M0 12H110" stroke-width="3"/><path d="M0 36H110" stroke-width="1"/><path d="M0 60 Q14 52 28 60 T56 60 T84 60 T110 60" stroke-width="1"/><path d="M0 84H110" stroke-width="1.2" stroke-dasharray="8 4"/><path d="M0 108H110" stroke-width="1" stroke-dasharray="20 4 2 4"/><path d="M0 132H22M88 132H110" stroke-width="4"/>
+</g>
+<text x="122" y="16">Сплошная толстая основная</text><text x="122" y="40">Сплошная тонкая</text><text x="122" y="64">Сплошная волнистая</text><text x="122" y="88">Штриховая</text><text x="122" y="112">Штрихпунктирная тонкая</text><text x="122" y="136">Разомкнутая</text>
+</svg>
+<div class="tbl"><table><tr><th>Линия</th><th>Для чего</th></tr>
+<tr><td>Основная, S = 0,5–1,4 мм</td><td>видимый контур</td></tr>
+<tr><td>Тонкая, S/3–S/2</td><td>размерные, выносные, штриховка</td></tr>
+<tr><td>Волнистая</td><td>обрыв, граница вида и разреза</td></tr>
+<tr><td>Штриховая</td><td>невидимый контур</td></tr>
+<tr><td>Штрихпунктирная тонкая</td><td>оси, центры окружностей</td></tr>
+<tr><td>Разомкнутая</td><td>где режет секущая плоскость</td></tr>
+<tr><td>Штрихпунктирная с двумя точками</td><td>линии сгиба на развёртках</td></tr>
+</table></div>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D1%82%D0%B8%D0%BF%D1%8B+%D0%BB%D0%B8%D0%BD%D0%B8%D0%B9+%D1%87%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%B0+%D0%93%D0%9E%D0%A1%D0%A2+2.303">▶ Видео: типы линий, ГОСТ 2.303</a></p>
+</article>
+<article class="card"><h3><span>2</span>Шрифты и материалы</h3>
+<ul>
+<li><b>Размер шрифта</b> — высота заглавной буквы в мм: 1,8; 2,5; 3,5; 5; 7; 10; 14; 20; 28; 40.</li>
+<li>Тип А (толщина линии h/14) и тип Б (h/10); с наклоном 75° или без. Строчные ≈ 0,7 высоты заглавных.</li>
+</ul>
+<div class="tbl"><table><tr><th>Материал</th><th>Штриховка в разрезе</th></tr>
+<tr><td>Металл</td><td>параллельные тонкие линии под 45°</td></tr>
+<tr><td>Неметалл (пластик, резина)</td><td>сетка из линий под 45°</td></tr>
+<tr><td>Дерево</td><td>линии годовых колец</td></tr>
+<tr><td>Стекло</td><td>группы коротких наклонных штрихов</td></tr>
+<tr><td>Жидкость</td><td>горизонтальные штрихи</td></tr>
+<tr><td>Бетон</td><td>точки и камешки</td></tr>
+</table></div>
+<p class="trap"><b>Ловушка:</b> у соседних деталей в сборке штриховка идёт в разные стороны. У одной детали на всех разрезах — в одну сторону с одним шагом.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5+%D0%BE%D0%B1%D0%BE%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%BE%D0%B2+%D0%93%D0%9E%D0%A1%D0%A2+2.306">▶ Видео: обозначение материалов, ГОСТ 2.306</a></p>
+</article>
+</div></div></section>
+
+<section class="band part" id="p2"><div class="wrap">
+<h2>Изображения и размеры</h2>
+<p>Темы 3–6. ГОСТ 2.305 — виды, разрезы, сечения; ГОСТ 2.307 — размеры.</p>
+<div class="grid">
+<article class="card"><h3><span>3</span>Виды</h3>
+<svg class="fig2" viewBox="0 0 360 170" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="128" y="62" width="88" height="44" stroke-width="2.4"/><rect x="128" y="10" width="88" height="44"/><rect x="128" y="114" width="88" height="44"/><rect x="224" y="62" width="62" height="44"/><rect x="58" y="62" width="62" height="44"/><rect x="294" y="62" width="62" height="44"/></g>
+<text x="137" y="89" style="font-weight:700">Спереди</text><text x="146" y="37">Снизу</text><text x="143" y="141">Сверху</text><text x="236" y="89">Слева</text><text x="64" y="89">Справа</text><text x="304" y="89">Сзади</text>
+</svg>
+<ul>
+<li>Вид — видимая часть предмета, обращённая к наблюдателю. Основных видов 6, главный — вид спереди.</li>
+<li><b>Дополнительный вид</b> — на плоскость, не параллельную основным. Обозначают стрелкой и буквой: «А».</li>
+<li><b>Местный вид</b> — показывает только небольшой участок предмета.</li>
+</ul>
+<p class="trap"><b>Ловушка:</b> вид слева рисуют справа от главного, а вид сверху — под ним. Так устроен «метод первого угла».</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%BD%D0%B0%D1%8F+%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0+%D0%B2%D0%B8%D0%B4%D1%8B+%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5+%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5+%D0%BC%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B5">▶ Видео: основные, дополнительные и местные виды</a></p>
+</article>
+<article class="card"><h3><span>4</span>Разрезы</h3>
+<ul>
+<li><b>Разрез</b> — деталь мысленно разрезали плоскостью. Рисуют то, что попало в плоскость, <i>и то, что за ней</i>.</li>
+<li>Простые (одна плоскость): горизонтальный, фронтальный, профильный, наклонный.</li>
+<li>Сложные: <b>ступенчатый</b> — несколько параллельных плоскостей, <b>ломаный</b> — пересекающиеся плоскости.</li>
+<li><b>Местный разрез</b> — небольшой участок, ограничен волнистой линией.</li>
+<li>Симметричную деталь рисуют наполовину видом, наполовину разрезом. Граница — ось (штрихпунктир), разрез справа или снизу от неё.</li>
+<li>Обозначение: разомкнутая линия, стрелки, над разрезом подпись «А–А». Если плоскость совпадает с плоскостью симметрии, разрез не обозначают.</li>
+</ul>
+<p class="trap"><b>Ловушка:</b> если на ось попадает ребро, вид от разреза отделяют волнистой линией. Тонкие стенки, рёбра жёсткости, а также валы, болты и шпонки в продольном разрезе не штрихуют.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%98%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%BD%D0%B0%D1%8F+%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0+-+%D0%A0%D0%B0%D0%B7%D1%80%D0%B5%D0%B7%D1%8B">▶ Видео: «Инженерная графика — Разрезы»</a></p>
+</article>
+<article class="card"><h3><span>5</span>Сечения</h3>
+<ul>
+<li><b>Сечение</b> — только то, что лежит в самой плоскости. Что за ней, не рисуют.</li>
+<li><b>Вынесенное</b> — сбоку от вида, контур сплошной основной линией (предпочтительный вариант).</li>
+<li><b>Наложенное</b> — прямо поверх вида, контур сплошной тонкой линией.</li>
+<li>Если плоскость прошла через ось отверстия или углубления, его контур в сечении показывают полностью, как в разрезе.</li>
+</ul>
+<div class="tbl"><table><tr><th></th><th>Разрез</th><th>Сечение</th></tr><tr><td>В плоскости</td><td>да</td><td>да</td></tr><tr><td>За плоскостью</td><td>да</td><td>нет</td></tr></table></div>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%98%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%BD%D0%B0%D1%8F+%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0+-+%D0%A1%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F">▶ Видео: «Инженерная графика — Сечения»</a></p>
+</article>
+<article class="card"><h3><span>6</span>Размеры</h3>
+<ul>
+<li>Линейные размеры ставят в мм без «мм», угловые — в градусах со значком.</li>
+<li>Каждый размер указывают один раз. Замкнутая цепь размеров запрещена.</li>
+<li>Размерная линия отстоит от контура ≥ <b>10 мм</b>, параллельные размерные — друг от друга ≥ <b>7 мм</b>. Выносная линия выходит за размерную на 1–5 мм.</li>
+<li>Число пишут над размерной линией, ближе к середине.</li>
+<li>Контурные, осевые и выносные линии нельзя использовать как размерные.</li>
+</ul>
+<div class="tbl"><table><tr><th>Знак</th><th>Значит</th></tr><tr><td>⌀20</td><td>диаметр</td></tr><tr><td>R10</td><td>радиус</td></tr><tr><td>□30</td><td>квадрат</td></tr><tr><td class="nw">S⌀40, SR20</td><td>сфера</td></tr><tr><td class="nw">2×45°</td><td>фаска</td></tr><tr><td>∠ / ◁</td><td>уклон / конусность</td></tr><tr><td class="nw">4 отв. ⌀10</td><td>4 одинаковых отверстия</td></tr></table></div>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BD%D0%B0%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5+%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%D0%BE%D0%B2+%D0%BD%D0%B0+%D1%87%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%B5+%D0%93%D0%9E%D0%A1%D0%A2+2.307">▶ Видео: нанесение размеров, ГОСТ 2.307</a></p>
+</article>
+</div></div></section>
+
+<section class="band part" id="p3"><div class="wrap">
+<h2>Резьба</h2>
+<p>Тема 7, ГОСТ 2.311. Почти всё сводится к одному правилу: где толстая линия, где тонкая.</p>
+<div class="grid">
+<article class="card"><h3><span>7</span>Как рисуют резьбу</h3>
+<svg class="fig2" viewBox="0 0 360 170" aria-hidden="true">
+<defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="currentColor" stroke-width="1"/></pattern></defs>
+<g fill="none" stroke="currentColor">
+<path d="M10 40H150M10 110H150M150 40V110M10 40V110" stroke-width="2.6"/>
+<path d="M10 50H110M10 100H110" stroke-width="1"/>
+<path d="M110 40V110" stroke-width="2.6"/>
+</g>
+<rect x="200" y="30" width="150" height="20" fill="url(#h)"/><rect x="200" y="100" width="150" height="20" fill="url(#h)"/>
+<rect x="290" y="50" width="60" height="50" fill="url(#h)"/>
+<g fill="none" stroke="currentColor">
+<path d="M200 50H290M200 100H290M290 50V100M200 30H350V120H200" stroke-width="2.6"/>
+<path d="M200 42H280M200 108H280" stroke-width="1"/>
+<path d="M280 42V50M280 100V108" stroke-width="2.6"/>
+</g>
+<text x="10" y="135">Стержень</text><text x="10" y="155" class="bl">снаружи толстая, внутри тонкая</text>
+<text x="200" y="140">Отверстие (в разрезе)</text><text x="200" y="160" class="rd">наоборот, штриховка до толстой</text>
+</svg>
+<ul>
+<li>Граница резьбы — сплошная основная линия поперёк.</li>
+<li>На виде с торца тонкую линию рисуют дугой примерно в ¾ окружности.</li>
+<li>В соединении на разрезе стержень закрывает отверстие: виден винт, резьбу отверстия показывают только там, где её не перекрыл винт.</li>
+</ul>
+<div class="tbl"><table><tr><th>Запись</th><th>Расшифровка</th></tr>
+<tr><td class="nw">M20</td><td>метрическая, ⌀20, крупный шаг</td></tr>
+<tr><td class="nw">M20×1,5</td><td>метрическая, мелкий шаг 1,5</td></tr>
+<tr><td class="nw">M20 LH</td><td>левая резьба</td></tr>
+<tr><td class="nw">Tr40×6</td><td>трапецеидальная, шаг 6</td></tr>
+<tr><td class="nw">Tr20×8(P4)</td><td>многозаходная: ход 8, шаг 4</td></tr>
+<tr><td class="nw">S80×10</td><td>упорная</td></tr>
+<tr><td class="nw">G1/2</td><td>трубная цилиндрическая (размер в дюймах)</td></tr>
+<tr><td class="nw">R, Rc</td><td>трубная коническая: наружная / внутренняя</td></tr>
+<tr><td class="nw">6g / 6H</td><td>допуск: строчная — стержень, прописная — отверстие</td></tr>
+</table></div>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5+%D1%80%D0%B5%D0%B7%D1%8C%D0%B1%D1%8B+%D0%BD%D0%B0+%D1%87%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%B5+%D0%93%D0%9E%D0%A1%D0%A2+2.311">▶ Видео: изображение резьбы на чертеже</a></p>
+</article>
+</div></div></section>
+
+<section class="band part" id="p4"><div class="wrap">
+<h2>Начертательная геометрия</h2>
+<p>Темы 8–15. П1 — горизонтальная плоскость (пол), П2 — фронтальная (стена перед тобой), П3 — профильная (стена сбоку). Индекс проекции совпадает с номером плоскости: A1 лежит на П1.</p>
+<div class="grid">
+<article class="card"><h3><span>8</span>Метод проекций</h3>
+<ul>
+<li><b>Центральное</b> проецирование: лучи выходят из одной точки, как свет от лампочки.</li>
+<li><b>Параллельное</b>: лучи параллельны, как свет от солнца. Бывает косоугольным и прямоугольным (ортогональным, лучи ⟂ плоскости). Чертежи строят ортогональным.</li>
+<li>Свойства параллельного проецирования: точка → точка; прямая → прямая (или точка, если идёт вдоль лучей); параллельные прямые остаются параллельными; отношение отрезков сохраняется.</li>
+<li>Фигура, параллельная плоскости проекций, проецируется в натуральную величину (НВ).</li>
+</ul>
+<p class="trap"><b>Ловушка:</b> прямой угол проецируется прямым, если хотя бы одна его сторона параллельна плоскости проекций.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BD%D0%B0%D1%87%D0%B5%D1%80%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BC%D0%B5%D1%82%D0%BE%D0%B4+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%86%D0%B8%D0%B9+%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5+%D0%BF%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5">▶ Видео: центральное и параллельное проецирование</a></p>
+</article>
+<article class="card"><h3><span>9</span>Проекции точки (эпюр Монжа)</h3>
+<svg class="fig2" viewBox="0 0 360 200" aria-hidden="true">
+<g stroke="currentColor" fill="none"><path d="M20 100H340M180 15V185" stroke-width="1.2"/><path d="M90 45V155M90 45H235M90 155H180A55 55 0 0 0 235 100V45" stroke-width=".8" stroke-dasharray="4 3"/></g>
+<g class="bl"><circle cx="90" cy="45" r="4"/><circle cx="90" cy="155" r="4"/><circle cx="235" cy="45" r="4"/></g>
+<text x="96" y="38" class="bl">A2 (x, z)</text><text x="96" y="172" class="bl">A1 (x, y)</text><text x="241" y="38" class="bl">A3 (y, z)</text><text x="24" y="95">x</text><text x="186" y="25">z</text><text x="186" y="180">y</text><text x="320" y="95">y</text>
+</svg>
+<ul>
+<li>Координаты: <b>x</b> — расстояние до П3, <b>y</b> — до П2 (глубина), <b>z</b> — до П1 (высота).</li>
+<li>A1 (горизонтальная проекция) — по x и y; A2 (фронтальная) — по x и z; A3 (профильная) — по y и z.</li>
+<li>A1 и A2 лежат на одной вертикальной <b>линии связи</b>, перпендикулярной оси x.</li>
+<li>Если точка лежит на П1, то z = 0 и A2 оказывается на оси x.</li>
+<li>Конкурирующие точки лежат на одном луче. Видна та, что выше (на П1) или ближе к нам (на П2).</li>
+</ul>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D1%82%D0%BE%D1%87%D0%BA%D0%B8+%D1%8D%D0%BF%D1%8E%D1%80+%D0%9C%D0%BE%D0%BD%D0%B6%D0%B0+%D1%82%D1%80%D0%B8+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D0%B8">▶ Видео: точка на эпюре Монжа</a></p>
+</article>
+<article class="card"><h3><span>10</span>Прямая и плоскость</h3>
+<div class="tbl"><table><tr><th>Прямая</th><th>Как узнать на чертеже</th></tr>
+<tr><td>Общего положения</td><td>обе проекции наклонные</td></tr>
+<tr><td>Горизонталь h (∥П1)</td><td>фронтальная проекция ∥ оси x</td></tr>
+<tr><td>Фронталь f (∥П2)</td><td>горизонтальная проекция ∥ оси x</td></tr>
+<tr><td>Профильная p (∥П3)</td><td>обе проекции ⟂ оси x</td></tr>
+<tr><td>Горизонтально-проецирующая (⟂П1)</td><td>на П1 — точка</td></tr>
+<tr><td>Фронтально-проецирующая (⟂П2)</td><td>на П2 — точка</td></tr>
+</table></div>
+<ul>
+<li>Две прямые: <b>параллельные</b> (одноимённые проекции параллельны), <b>пересекающиеся</b> (точки пересечения проекций на одной линии связи), <b>скрещивающиеся</b> (всё остальное).</li>
+<li>Плоскость задают: 3 точки; прямая и точка; две пересекающиеся или две параллельные прямые; плоская фигура; следы.</li>
+<li><b>Проецирующая</b> плоскость ⟂ плоскости проекций: на неё она проецируется в прямую линию. <b>Плоскость уровня</b> ∥ плоскости проекций: на ней видна в НВ.</li>
+</ul>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BD%D0%B0%D1%87%D0%B5%D1%80%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%B5+%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D1%8F+%D0%BF%D1%80%D0%BE%D0%B5%D1%86%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B5+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D0%B8">▶ Видео: положение прямой и плоскости</a></p>
+</article>
+<article class="card"><h3><span>11</span>Натуральная величина отрезка</h3>
+<svg class="fig2" viewBox="0 0 360 150" aria-hidden="true">
+<g stroke="currentColor" fill="none"><path d="M40 120H260" stroke-width="2.4"/><path d="M260 120V30" stroke-width="1.2"/><path d="M40 120L260 30" stroke-width="2.4" class="rd" style="stroke:var(--red)"/><path d="M78 120A38 38 0 0 0 75 106" stroke-width="1"/></g>
+<text x="90" y="140">проекция A1B1</text><text x="268" y="80">Δz</text><text x="110" y="60" class="rd">НВ = гипотенуза</text><text x="84" y="114">α</text>
+</svg>
+<ul>
+<li>Способ прямоугольного треугольника. Один катет — проекция отрезка, другой — разница координат концов.</li>
+<li>Горизонтальная проекция + Δz → НВ и угол <b>α</b> с П1.</li>
+<li>Фронтальная проекция + Δy → НВ и угол <b>β</b> с П2.</li>
+</ul>
+<p class="trap"><b>Ловушка:</b> если отрезок параллелен плоскости проекций, НВ видна сразу — строить ничего не нужно.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BD%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B8%D0%BD%D0%B0+%D0%BE%D1%82%D1%80%D0%B5%D0%B7%D0%BA%D0%B0+%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1+%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE+%D1%82%D1%80%D0%B5%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0">▶ Видео: способ прямоугольного треугольника</a></p>
+</article>
+<article class="card"><h3><span>12</span>Параллельность и перпендикулярность</h3>
+<ul>
+<li>Прямая ∥ плоскости, если она параллельна <i>какой-нибудь</i> прямой этой плоскости.</li>
+<li>Плоскости параллельны, если две пересекающиеся прямые одной параллельны двум пересекающимся прямым другой.</li>
+<li><b>Прямая ⟂ плоскости:</b> её горизонтальная проекция ⟂ горизонтальной проекции горизонтали, а фронтальная ⟂ фронтальной проекции фронтали.</li>
+<li>Плоскости перпендикулярны, если одна проходит через перпендикуляр к другой.</li>
+</ul>
+<p class="trap"><b>Ловушка:</b> перпендикуляр к плоскости строят по её горизонтали и фронтали, а не по сторонам треугольника.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BD%D0%B0%D1%87%D0%B5%D1%80%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BF%D0%B5%D1%80%D0%BF%D0%B5%D0%BD%D0%B4%D0%B8%D0%BA%D1%83%D0%BB%D1%8F%D1%80+%D0%BA+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D0%B8+%D0%B3%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C+%D1%84%D1%80%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C">▶ Видео: перпендикуляр к плоскости</a></p>
+</article>
+<article class="card"><h3><span>13–14</span>Пересечения</h3>
+<p style="margin:0"><b>Прямая с плоскостью</b> — алгоритм в 4 шага:</p>
+<ol style="margin:0;padding-left:20px">
+<li>Заключи прямую во вспомогательную проецирующую плоскость.</li>
+<li>Найди, по какой линии эта плоскость пересекает данную.</li>
+<li>Где эта линия пересекла прямую — там искомая точка K.</li>
+<li>Определи видимость по конкурирующим точкам.</li>
+</ol>
+<p style="margin:0"><b>Две плоскости</b> пересекаются по прямой, поэтому достаточно найти 2 общие точки. Два способа: дважды повторить алгоритм выше для двух сторон треугольника или использовать плоскости-посредники (обычно уровня).</p>
+<p class="trap"><b>Ловушка:</b> если одна из плоскостей проецирующая, ответ виден сразу: на той проекции, где она выглядит прямой.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%D0%B9+%D1%81+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D1%8C%D1%8E+%D0%BD%D0%B0%D1%87%D0%B5%D1%80%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F">▶ Видео: прямая и плоскость</a> · <a href="https://www.youtube.com/results?search_query=%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B4%D0%B2%D1%83%D1%85+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%B9+%D0%BD%D0%B0%D1%87%D0%B5%D1%80%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F">две плоскости</a></p>
+</article>
+<article class="card"><h3><span>15</span>Способы преобразования</h3>
+<ul>
+<li><b>Замена плоскостей проекций</b>: деталь не трогаем, ставим новую плоскость, удобно расположенную. Новая плоскость ⟂ одной из старых, а координата от «отброшенной» плоскости переносится без изменений.</li>
+<li><b>Вращение</b> вокруг проецирующей оси и <b>плоскопараллельное перемещение</b>: двигаем саму фигуру.</li>
+</ul>
+<div class="tbl"><table><tr><th>Задача</th><th>Замен</th></tr>
+<tr><td>Прямую сделать линией уровня (НВ отрезка)</td><td>1</td></tr>
+<tr><td>Прямую сделать проецирующей (в точку)</td><td>2</td></tr>
+<tr><td>Плоскость сделать проецирующей (угол наклона)</td><td>1</td></tr>
+<tr><td>Плоскость сделать уровня (НВ фигуры)</td><td>2</td></tr>
+</table></div>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1+%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8B+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%B9+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%86%D0%B8%D0%B9+4+%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">▶ Видео: замена плоскостей, 4 основные задачи</a></p>
+</article>
+</div></div></section>
+
+<section class="band part" id="p5"><div class="wrap">
+<h2>Поверхности</h2>
+<p>Темы 16–17.</p>
+<div class="grid">
+<article class="card"><h3><span>16</span>Многогранники</h3>
+<ul>
+<li>Грани — плоские многоугольники; рёбра — где грани сходятся; вершины — где сходятся рёбра. Основные многогранники: призма и пирамида.</li>
+<li>Правильных многогранников всего 5: тетраэдр (4 грани), куб (6), октаэдр (8), додекаэдр (12), икосаэдр (20).</li>
+<li>Формула Эйлера: <b>В − Р + Г = 2</b>. Для куба: 8 − 12 + 6 = 2.</li>
+<li>Плоскость режет многогранник по многоугольнику. Его вершины — точки, где плоскость пересекает рёбра.</li>
+<li>Прямая пересекает многогранник в двух точках: точка входа и точка выхода.</li>
+</ul>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D1%81%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%BD%D0%B8%D0%BA%D0%B0+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D1%8C%D1%8E+%D0%BD%D0%B0%D1%87%D0%B5%D1%80%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F">▶ Видео: сечение многогранника</a></p>
+</article>
+<article class="card"><h3><span>17</span>Поверхности вращения</h3>
+<ul>
+<li>Образуются, когда линия (образующая) вращается вокруг оси. Это цилиндр, конус, сфера, тор и гиперболоид.</li>
+<li><b>Параллели</b> — окружности поперёк оси. Самая большая из них — экватор, самая маленькая — горло. <b>Меридианы</b> — сечения, проходящие через ось. Главный меридиан ∥ П2.</li>
+<li>Чтобы найти точку на поверхности, проведи через неё параллель (окружность) или образующую.</li>
+</ul>
+<div class="tbl"><table><tr><th>Как режем конус</th><th>Что получим</th></tr>
+<tr><td>⟂ оси</td><td>окружность</td></tr>
+<tr><td>наискось, через все образующие</td><td>эллипс</td></tr>
+<tr><td>∥ одной образующей</td><td>парабола</td></tr>
+<tr><td>∥ двум образующим (например, ∥ оси)</td><td>гипербола</td></tr>
+<tr><td>через вершину</td><td>две прямые (треугольник)</td></tr>
+</table></div>
+<p class="trap"><b>Ловушка:</b> цилиндр, разрезанный параллельно оси, даёт прямоугольник, а наискось — эллипс. Сферу любая плоскость режет по окружности.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D1%81%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BA%D0%BE%D0%BD%D1%83%D1%81%D0%B0+%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D1%8C%D1%8E+%D0%B5%D1%80%D0%B5%D0%B8%D1%87%D0%B5%D0%B2%D1%8B%D0%B5+%D1%81%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%BD%D0%B0%D1%87%D0%B5%D1%80%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F">▶ Видео: сечения конуса, цилиндра и сферы</a></p>
+</article>
+</div></div></section>
+
+<section class="band part" id="p6"><div class="wrap">
+<h2>Аксонометрия</h2>
+<p>Тема 18, ГОСТ 2.317. Объёмная картинка детали на одной плоскости.</p>
+<div class="grid">
+<article class="card"><h3><span>18</span>Изометрия и диметрия</h3>
+<svg class="fig2" viewBox="0 0 360 160" aria-hidden="true">
+<g stroke="currentColor" fill="none" stroke-width="1.6"><path d="M90 80V10M90 80L29 115M90 80L151 115"/><path d="M270 80V10M270 80L200 89M270 80L330 27"/></g>
+<text x="96" y="20">z</text><text x="22" y="130">x</text><text x="146" y="132">y</text><text x="60" y="152" style="font-weight:700">Изометрия: 120°</text>
+<text x="276" y="20">z</text><text x="194" y="105">x 7°10′</text><text x="300" y="50">y 41°25′</text><text x="220" y="152" style="font-weight:700">Диметрия</text>
+</svg>
+<div class="tbl"><table><tr><th></th><th>Углы</th><th>Коэффициенты</th></tr>
+<tr><td>Прямоугольная изометрия</td><td>оси через 120°</td><td>по всем осям 1 (на самом деле 0,82)</td></tr>
+<tr><td>Прямоугольная диметрия</td><td class="nw">x 7°10′, y 41°25′</td><td>x и z — 1, y — <b>0,5</b></td></tr>
+<tr><td>Фронтальная диметрия (косоугольная)</td><td>y под 45°</td><td>x и z — 1, y — 0,5</td></tr>
+</table></div>
+<ul>
+<li>Окружность в изометрии превращается в эллипс: большая ось 1,22d, малая 0,71d.</li>
+<li>Во фронтальной диметрии окружности во фронтальной плоскости остаются окружностями. Поэтому так рисуют детали с круглыми элементами спереди.</li>
+<li>Для наглядности часто вырезают четверть детали. Штриховку проводят параллельно диагоналям квадратов, построенных на осях.</li>
+</ul>
+<p class="trap"><b>Ловушка:</b> «коэффициент искажения» 0,82 — это настоящий, а «приведённый» 1 — упрощённый для удобства. Из-за него изображение получается в 1,22 раза больше.</p>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%B8%D0%B7%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%B4%D0%B8%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%93%D0%9E%D0%A1%D0%A2+2.317">▶ Видео: изометрия и диметрия</a></p>
+</article>
+</div></div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<div class="qtop">
+<div><h2>Тест для самопроверки</h2><p style="margin:0;color:var(--mute)">Нажми на ответ — сразу увидишь, верно ли, и короткое объяснение.</p></div>
+<div class="meter"><div class="score" id="score">0 из 0</div><div class="bar"><i class="g" id="bg"></i><i class="r" id="br"></i></div></div>
+<div class="btns"><button class="btn" id="onlyBad" disabled>Только ошибки</button><button class="btn main" id="reset">Заново</button></div>
+</div>
+<div class="qs" id="qs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Источники: ГОСТ 2.301–2.317 ЕСКД и список тем преподавателя. Видео-ссылки ведут на поиск YouTube по теме: выбирай ролик покороче.</div></footer>
+
+<script>
+{
+const Q=[
+["Размер формата A4?",["210 × 297","297 × 420","148 × 210","420 × 594"],"A4 = 210 × 297, A3 = 297 × 420."],
+["Размер формата A3?",["297 × 420","210 × 297","420 × 594","594 × 841"],"A3 — это два A4 рядом."],
+["Какой масштаб — масштаб увеличения?",["2:1","1:2","1:1","1:10"],"Первое число больше второго — изображение больше детали."],
+["Деталь длиной 50 мм начерчена в масштабе 1:2. Какое число поставить на размере?",["50","25","100","50 М1:2"],"Размеры всегда действительные, независимо от масштаба."],
+["Ширина поля слева у рамки чертежа?",["20 мм","5 мм","10 мм","25 мм"],"Слева 20 мм для подшивки, с остальных сторон 5 мм."],
+["Какой линией изображают видимый контур?",["Сплошной толстой основной","Сплошной тонкой","Штриховой","Волнистой"],"Основная линия S = 0,5–1,4 мм."],
+["Какой линией изображают невидимый контур?",["Штриховой","Штрихпунктирной","Сплошной тонкой","Разомкнутой"],"Штриховая — то, что спрятано внутри."],
+["Осевые и центровые линии — это…",["Штрихпунктирная тонкая","Штриховая","Сплошная тонкая","Штрихпунктирная с двумя точками"],"Штрихпунктир — оси и центры окружностей."],
+["Какой линией показывают положение секущей плоскости?",["Разомкнутой","Волнистой","Штриховой","Основной"],"Разомкнутая линия + стрелки + буквы."],
+["Что такое размер шрифта?",["Высота прописной буквы в мм","Ширина буквы в мм","Толщина линии","Высота строчной буквы"],"Ряд: 2,5; 3,5; 5; 7; 10; 14…"],
+["Как штрихуют металл в разрезе?",["Параллельными тонкими линиями под 45°","Сеткой","Горизонтальными штрихами","Точками"],"Сетка — это неметаллы."],
+["Как штрихуют неметаллы (пластмасса, резина)?",["Сеткой из линий под 45°","Линиями под 45° в одну сторону","Годичными кольцами","Не штрихуют"],"Неметалл — «клетка»."],
+["Где располагается вид слева?",["Справа от главного вида","Слева от главного вида","Под главным видом","Над главным видом"],"Метод первого угла: смотрим слева — рисуем справа."],
+["Сколько основных видов?",["6","3","4","8"],"Спереди, сверху, слева, справа, снизу, сзади."],
+["Чем разрез отличается от сечения?",["В разрезе показывают и то, что за секущей плоскостью","В сечении показывают то, что за плоскостью","Ничем","Разрез не штрихуют"],"Сечение — только то, что в самой плоскости."],
+["Разрез несколькими параллельными плоскостями называется…",["Ступенчатый","Ломаный","Местный","Наклонный"],"Ломаный — плоскости пересекаются."],
+["Чем разделяют половину вида и половину разреза у симметричной детали?",["Штрихпунктирной осевой линией","Сплошной основной","Штриховой","Разомкнутой"],"Если на ось попадает ребро — волнистой линией."],
+["Каким контуром обводят наложенное сечение?",["Сплошной тонкой","Сплошной основной","Штриховой","Волнистой"],"Вынесенное — основной, наложенное — тонкой."],
+["Минимальное расстояние от размерной линии до контура?",["10 мм","5 мм","7 мм","15 мм"],"А между параллельными размерными — 7 мм."],
+["Что означает знак □ перед размером?",["Квадрат","Сфера","Радиус","Уклон"],"⌀ — диаметр, R — радиус, S — сфера."],
+["Наружная резьба на стержне: как проводят линии?",["Наружный диаметр — основной, внутренний — тонкой","Наружный — тонкой, внутренний — основной","Обе основные","Обе тонкие"],"В отверстии — наоборот."],
+["Что означает M20×1,5 LH?",["Метрическая, ⌀20, мелкий шаг 1,5, левая","Трубная, ⌀20, шаг 1,5","Метрическая, крупный шаг, правая","Трапецеидальная, левая"],"LH — левая; шаг указан — значит мелкий."],
+["Как показывают резьбовое соединение в разрезе?",["Резьба стержня закрывает резьбу отверстия","Резьба отверстия закрывает стержень","Обе резьбы рисуют штриховыми","Соединение не разрезают"],"Виден винт, отверстие — только там, где его не закрыл винт."],
+["Проецирование параллельными лучами, перпендикулярными плоскости, называется…",["Прямоугольное (ортогональное)","Центральное","Косоугольное","Аксонометрическое"],"Центральное — лучи из одной точки."],
+["Что показывает координата z точки?",["Расстояние до П1 (высоту)","Расстояние до П2","Расстояние до П3","Глубину"],"x — до П3, y — до П2, z — до П1."],
+["Фронтальная проекция A2 строится по координатам…",["x и z","x и y","y и z","только z"],"A1 — x,y; A2 — x,z; A3 — y,z."],
+["У горизонтали h фронтальная проекция…",["параллельна оси x","перпендикулярна оси x","наклонная","вырождается в точку"],"Горизонталь ∥ П1, её высота везде одинаковая."],
+["Горизонтально-проецирующая прямая на П1 выглядит как…",["Точка","Прямая ∥ оси x","Прямая в натуральную величину","Отрезок ⟂ оси x"],"Она ⟂ П1, значит смотрим ей «в торец»."],
+["Проекции двух прямых пересекаются, но точки пересечения не лежат на одной линии связи. Прямые…",["Скрещивающиеся","Пересекающиеся","Параллельные","Совпадающие"],"Общая точка должна иметь проекции на одной линии связи."],
+["НВ отрезка способом прямоугольного треугольника: катеты —",["Горизонтальная проекция и разность z концов","Обе проекции отрезка","Фронтальная проекция и разность z","Горизонтальная проекция и разность x"],"Так же получается угол α с П1."],
+["Прямая ⟂ плоскости, если её проекции перпендикулярны…",["горизонтали (на П1) и фронтали (на П2) плоскости","любым сторонам треугольника","осям x и z","следам прямой"],"Горизонтальная проекция ⟂ h1, фронтальная ⟂ f2."],
+["Первый шаг при поиске точки пересечения прямой с плоскостью:",["Заключить прямую во вспомогательную проецирующую плоскость","Определить видимость","Построить НВ плоскости","Повернуть плоскость"],"Потом линия пересечения плоскостей, потом точка, потом видимость."],
+["Сколько замен плоскостей нужно, чтобы найти НВ треугольника общего положения?",["2","1","3","4"],"Первая — в проецирующую, вторая — в плоскость уровня."],
+["Конус режут плоскостью, параллельной одной образующей. Что в сечении?",["Парабола","Эллипс","Гипербола","Окружность"],"Параллельно двум образующим — гипербола."],
+["Что в сечении сферы любой плоскостью?",["Окружность","Эллипс","Парабола","Зависит от угла"],"На проекции может выглядеть эллипсом, но на самом деле это окружность."],
+["Угол между осями в прямоугольной изометрии?",["120°","90°","135°","7°10′ и 41°25′"],"Коэффициенты по всем осям — 1 (приведённые)."],
+["Приведённый коэффициент по оси y в прямоугольной диметрии?",["0,5","1","0,82","0,94"],"x и z — 1, y — 0,5."],
+["У куба 8 вершин и 12 рёбер. Сколько граней по формуле Эйлера?",["6","4","8","12"],"В − Р + Г = 2 → 8 − 12 + Г = 2 → Г = 6."]
+];
+const box=document.getElementById('qs'),sc=document.getElementById('score'),bg=document.getElementById('bg'),br=document.getElementById('br'),ob=document.getElementById('onlyBad');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let set=Q.map((_,i)=>i),res={};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function render(){
+box.innerHTML=set.map((qi,n)=>{const [q,o]=Q[qi];const ord=shuffle(o.map((_,k)=>k));return `<div class="q" data-q="${qi}"><p class="qt"><span>${n+1}.</span>${esc(q)}</p>${ord.map(k=>`<button class="opt" data-k="${k}">${esc(o[k])}</button>`).join('')}<p class="why" hidden></p></div>`}).join('');
+res={};upd();
+}
+function upd(){
+const total=set.length,ok=Object.values(res).filter(Boolean).length,bad=Object.values(res).filter(v=>!v).length;
+sc.textContent=`${ok} из ${total}`+(ok+bad===total&&total?` · ${Math.round(ok/total*100)}%`:'');
+bg.style.width=(ok/total*100)+'%';br.style.width=(bad/total*100)+'%';
+ob.disabled=bad===0;
+}
+box.addEventListener('click',e=>{
+const b=e.target.closest('.opt');if(!b)return;
+const card=b.closest('.q'),qi=+card.dataset.q;if(qi in res)return;
+const right=+b.dataset.k===0;res[qi]=right;
+card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('yes')});
+if(!right)b.classList.add('no');
+const w=card.querySelector('.why');w.textContent=(right?'Верно. ':'Неверно. ')+Q[qi][2];w.hidden=false;
+upd();
+});
+document.getElementById('reset').addEventListener('click',()=>{set=Q.map((_,i)=>i);render()});
+ob.addEventListener('click',()=>{set=Object.keys(res).filter(k=>!res[k]).map(Number);render();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})});
+render();
+}
+</script>
+</body>
+</html>
