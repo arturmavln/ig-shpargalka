@@ -13,7 +13,7 @@
    COLOUR white paper, graphite ink, red pencil for traps, drafting blue for projections
    TYPE PT Sans Narrow bold (GOST-like) + PT Sans
    LAYOUT laptop: title and plan left, sheet right; phone: title, sheet, plan, cards */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#e8e8e4);--mute:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#d9dbde,#2c3036);--card:light-dark(#f6f7f8,#1a1d21);--red:light-dark(#c8102e,#ff6b70);--blue:light-dark(#1747c9,#86a8ff);--ok:light-dark(#0f7a3d,#57d38c);--okbg:light-dark(#e6f5ec,#123222);--bad:light-dark(#fbe7ea,#3a1a1e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#e8e8e4);--mute:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#d9dbde,#2c3036);--card:light-dark(#f6f7f8,#1a1d21);--red:light-dark(#c8102e,#ff6b70);--blue:light-dark(#1747c9,#86a8ff);--ok:light-dark(#0f7a3d,#57d38c);--okbg:light-dark(#e6f5ec,#123222);--bad:light-dark(#fbe7ea,#3a1a1e);--f1:light-dark(#dfe7ff,#22325e);--f2:light-dark(#c4d2fb,#2b3f78);--f3:light-dark(#f2f5ff,#1a2546)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -99,6 +99,12 @@ th{font-family:"PT Sans Narrow",sans-serif;font-size:15px}
 .tx input{flex:1 1 180px;font:16px "PT Sans",sans-serif;padding:10px 12px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
 .tx input.yes{border-color:var(--ok);background:var(--okbg)}
 .tx input.no{border-color:var(--red);background:var(--bad)}
+.axo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:18px}
+.axo figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 12px 14px}
+.axo svg{display:block;width:100%;height:auto;max-height:280px}
+.axo svg text{fill:var(--ink);font:700 15px "PT Sans",sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.axo figcaption{font-size:15px;color:var(--mute)}
+.axo figcaption b{display:block;color:var(--ink);font:700 19px "PT Sans Narrow",sans-serif}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
@@ -111,7 +117,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="wrap first">
 <div>
 <h1>Инженерная графика: всё для теста за один вечер</h1>
-<p class="lead">18 тем из списка преподавателя: в каждой только то, что спрашивают в тестах, и типичная ловушка. В конце тест на <span id="qn">44</span> вопроса с картинками: один ответ, несколько ответов и свой ответ.</p>
+<p class="lead">18 тем из списка преподавателя: в каждой только то, что спрашивают в тестах, и типичная ловушка. В конце тест с картинками (вопросов: <span id="qn">51</span>): один ответ, несколько ответов и свой ответ.</p>
 <ol class="plan">
 <li><b class="t">40 м</b><span>Прочитай карточки. Таблицы и схемы важнее текста.</span></li>
 <li><b class="t">30 м</b><span>Если тема не заходит, включи видео по ссылке «▶» в её карточке.</span></li>
@@ -429,26 +435,60 @@ footer{color:var(--mute);font-size:14px}
 
 <section class="band part" id="p6"><div class="wrap">
 <h2>Аксонометрия</h2>
-<p>Тема 18, ГОСТ 2.317. Объёмная картинка детали на одной плоскости.</p>
+<p>Тема 18, ГОСТ 2.317. Как нарисовать деталь объёмно на одном листе. Ниже один и тот же куб с окружностями на гранях в трёх самых частых проекциях.</p>
+<div class="axo" id="axo"></div>
 <div class="grid">
-<article class="card"><h3><span>18</span>Изометрия и диметрия</h3>
-<svg class="fig2" viewBox="0 0 360 160" aria-hidden="true">
-<g stroke="currentColor" fill="none" stroke-width="1.6"><path d="M90 80V10M90 80L29 115M90 80L151 115"/><path d="M270 80V10M270 80L200 89M270 80L330 27"/></g>
-<text x="96" y="20">z</text><text x="22" y="130">x</text><text x="146" y="132">y</text><text x="60" y="152" style="font-weight:700">Изометрия: 120°</text>
-<text x="276" y="20">z</text><text x="194" y="105">x 7°10′</text><text x="300" y="50">y 41°25′</text><text x="220" y="152" style="font-weight:700">Диметрия</text>
-</svg>
-<div class="tbl"><table><tr><th></th><th>Углы</th><th>Коэффициенты</th></tr>
-<tr><td>Прямоугольная изометрия</td><td>оси через 120°</td><td>по всем осям 1 (на самом деле 0,82)</td></tr>
-<tr><td>Прямоугольная диметрия</td><td class="nw">x 7°10′, y 41°25′</td><td>x и z — 1, y — <b>0,5</b></td></tr>
-<tr><td>Фронтальная диметрия (косоугольная)</td><td>y под 45°</td><td>x и z — 1, y — 0,5</td></tr>
+<article class="card"><h3>Что это и какие бывают</h3>
+<ul>
+<li><b>Аксонометрия</b>: деталь вместе с осями x, y, z проецируют параллельными лучами на одну плоскость. На рисунке сразу видны три стороны.</li>
+<li>По направлению лучей бывает <b>прямоугольная</b> (лучи ⟂ плоскости) и <b>косоугольная</b> (лучи под углом).</li>
+<li>По искажению: <b>изометрия</b> — по всем осям одинаково («изо» = равный); <b>диметрия</b> — одинаково по двум осям; <b>триметрия</b> — по всем трём по-разному, на практике почти не используется.</li>
+<li><b>Коэффициент искажения</b> показывает, во сколько раз отрезок на оси короче настоящего. Для прямоугольных проекций kx² + ky² + kz² = 2. Отсюда 0,82 в изометрии и 0,94 / 0,47 в диметрии.</li>
+<li><b>Приведённый коэффициент</b> — точный коэффициент, округлённый для удобства: 0,82 → 1. Поэтому изометрия выходит в 1,22 раза больше детали, а диметрия — в 1,06 раза.</li>
+</ul>
+</article>
+<article class="card"><h3>Пять видов по ГОСТ 2.317</h3>
+<div class="tbl"><table><tr><th>Вид</th><th>Оси</th><th>Коэфф. x : y : z</th><th>Окружность без искажения</th></tr>
+<tr><td>Прямоугольная изометрия</td><td>все углы по 120°</td><td class="nw">1 : 1 : 1</td><td>нигде</td></tr>
+<tr><td>Прямоугольная диметрия</td><td>x 7°10′, y 41°25′ к горизонтали</td><td class="nw">1 : 0,5 : 1</td><td>нигде</td></tr>
+<tr><td>Фронтальная изометрия</td><td>x гориз., z верт., y под 45° (можно 30°, 60°)</td><td class="nw">1 : 1 : 1</td><td>во фронтальной XOZ</td></tr>
+<tr><td>Фронтальная диметрия</td><td>как выше, y под 45°</td><td class="nw">1 : 0,5 : 1</td><td>во фронтальной XOZ</td></tr>
+<tr><td>Горизонтальная изометрия</td><td>z верт., x ⟂ y, y под 30° (можно 45°, 60°)</td><td class="nw">1 : 1 : 1</td><td>в горизонтальной XOY</td></tr>
+</table></div>
+<p class="trap"><b>Ловушка:</b> в диметрии сокращают только ось y (вдвое). Ось x не сокращают, хотя наклон у неё тоже есть.</p>
+</article>
+<article class="card"><h3>Окружности превращаются в эллипсы</h3>
+<div class="tbl"><table><tr><th>Где</th><th>Большая ось</th><th>Малая ось</th></tr>
+<tr><td>Изометрия, все три плоскости</td><td class="nw">1,22d</td><td class="nw">0,71d</td></tr>
+<tr><td>Диметрия, фронтальная XOZ</td><td class="nw">1,06d</td><td class="nw">0,95d</td></tr>
+<tr><td>Диметрия, XOY и YOZ</td><td class="nw">1,06d</td><td class="nw">0,35d</td></tr>
+<tr><td>Фронтальная диметрия, XOY и YOZ</td><td class="nw">1,07d</td><td class="nw">0,33d</td></tr>
 </table></div>
 <ul>
-<li>Окружность в изометрии превращается в эллипс: большая ось 1,22d, малая 0,71d.</li>
-<li>Во фронтальной диметрии окружности во фронтальной плоскости остаются окружностями. Поэтому так рисуют детали с круглыми элементами спереди.</li>
-<li>Для наглядности часто вырезают четверть детали. Штриховку проводят параллельно диагоналям квадратов, построенных на осях.</li>
+<li>Большая ось эллипса всегда ⟂ той оси, которой нет в этой плоскости. Эллипс на верхней грани (XOY) лежит горизонтально, потому что его большая ось ⟂ оси z.</li>
+<li>Вручную эллипс обычно заменяют <b>овалом</b> из четырёх дуг.</li>
 </ul>
-<p class="trap"><b>Ловушка:</b> «коэффициент искажения» 0,82 — это настоящий, а «приведённый» 1 — упрощённый для удобства. Из-за него изображение получается в 1,22 раза больше.</p>
-<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%B0%D0%BA%D1%81%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%B8%D0%B7%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%B4%D0%B8%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%93%D0%9E%D0%A1%D0%A2+2.317">▶ Видео: изометрия и диметрия</a></p>
+<p class="trap"><b>Ловушка:</b> в изометрии все три эллипса одинаковые. В диметрии фронтальный почти круглый, а два других сильно сплющены.</p>
+</article>
+<article class="card"><h3>Как построить</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Проведи оси. В диметрии углы строят уклонами: 7°10′ ≈ 1 : 8, 41°25′ ≈ 7 : 8.</li>
+<li>Начни с основания: откладывай размеры вдоль осей с коэффициентом. В диметрии по y — половину.</li>
+<li>Подними высоты по оси z и соедини верхние точки.</li>
+<li>Окружности нарисуй эллипсами (овалами).</li>
+<li>Сделай вырез четверти и заштрихуй его.</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> мерить можно только вдоль осей или параллельно им. Наклонный отрезок строят по координатам его концов.</p>
+</article>
+<article class="card"><h3>Вырез, штриховка, размеры</h3>
+<ul>
+<li>Чтобы показать внутренность, обычно вырезают <b>переднюю четверть</b> детали двумя плоскостями, проходящими через оси.</li>
+<li><b>Штриховку</b> проводят параллельно диагоналям квадратов, построенных на осях. В изометрии на осях откладывают равные отрезки, в диметрии по y — половину.</li>
+<li>Рёбра жёсткости, спицы и тонкие стенки в аксонометрии <b>штрихуют</b>, хотя на обычных видах — нет.</li>
+<li>Размеры: выносные линии ∥ осям, размерные ∥ измеряемому отрезку.</li>
+<li>Что выбрать: <b>изометрию</b> — когда нужно быстро и просто; <b>диметрию</b> — когда нужна самая наглядная картинка; <b>фронтальную диметрию</b> — когда у детали много окружностей спереди.</li>
+</ul>
+<p class="vid"><a href="https://www.youtube.com/results?search_query=%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B8%D0%B7%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8+%D1%81+%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%BE%D0%BC+%D1%87%D0%B5%D1%82%D0%B2%D0%B5%D1%80%D1%82%D0%B8">▶ Изометрия детали с вырезом</a> · <a href="https://www.youtube.com/results?search_query=%D0%BE%D0%B2%D0%B0%D0%BB+%D0%B2+%D0%B8%D0%B7%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B8+%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5">овал в изометрии</a> · <a href="https://www.youtube.com/results?search_query=%D1%84%D1%80%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%B4%D0%B8%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%86%D0%B8%D1%8F+%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5">фронтальная диметрия</a></p>
 </article>
 </div></div></section>
 
@@ -465,6 +505,29 @@ footer{color:var(--mute);font-size:14px}
 
 <script>
 {
+const r=d=>d*Math.PI/180;
+const AXO=[
+{n:'Прямоугольная изометрия',d:'Оси через 120°. Коэффициенты 1 : 1 : 1. Все три эллипса одинаковые.',ex:[-Math.cos(r(30)),Math.sin(r(30))],ey:[Math.cos(r(30)),Math.sin(r(30))],f:[[0,1],[1,1],[2,1]]},
+{n:'Прямоугольная диметрия',d:'x под 7°10′, y под 41°25′. Коэффициенты 1 : 0,5 : 1. Передний эллипс почти круг.',ex:[-Math.cos(r(7+1/6)),Math.sin(r(7+1/6))],ey:[.5*Math.cos(r(41+5/12)),.5*Math.sin(r(41+5/12))],f:[[0,1],[1,1],[2,1]]},
+{n:'Фронтальная диметрия',d:'y под 45°. Коэффициенты 1 : 0,5 : 1. Спереди настоящий круг.',ex:[1,0],ey:[-.5*Math.SQRT1_2,.5*Math.SQRT1_2],f:[[1,1],[2,1],[0,1]]}
+];
+const axoSvg=p=>{
+const S=100,P=v=>[S*(v[0]*p.ex[0]+v[1]*p.ey[0]),S*(v[0]*p.ex[1]+v[1]*p.ey[1]-v[2])];
+const pt=(ax,val,u,w)=>{const v=[0,0,0],o=[0,1,2].filter(i=>i!==ax);v[ax]=val;v[o[0]]=u;v[o[1]]=w;return P(v)};
+const pts=[],fmt=a=>a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const axes=[0,1,2].map(i=>{const e=[0,0,0];e[i]=1.5;const l=[0,0,0];l[i]=1.72;const A=P(e),Lb=P(l);pts.push(A,Lb);return {A,Lb,t:'xyz'[i]}});
+const O=P([0,0,0]);pts.push(O);
+const fills=['var(--f1)','var(--f2)','var(--f3)'];
+const faces=p.f.map(([ax,val])=>{const poly=[pt(ax,val,0,0),pt(ax,val,1,0),pt(ax,val,1,1),pt(ax,val,0,1)];pts.push(...poly);
+const el=[];for(let k=0;k<=48;k++){const t=k/48*2*Math.PI;el.push(pt(ax,val,.5+.5*Math.cos(t),.5+.5*Math.sin(t)))}
+return `<path d="M${fmt(poly)}Z" style="fill:${fills[ax]};stroke:var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M${fmt(el)}Z" fill="none" style="stroke:var(--red)" stroke-width="2.2"/>`});
+const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),m=16,x0=Math.min(...xs)-m,y0=Math.min(...ys)-m,w=Math.max(...xs)-x0+m,h=Math.max(...ys)-y0+m;
+const ax=axes.map(a=>`<path d="M${O[0].toFixed(1)} ${O[1].toFixed(1)}L${a.A[0].toFixed(1)} ${a.A[1].toFixed(1)}" style="stroke:var(--mute)" stroke-width="1.2" stroke-dasharray="14 3 2 3"/>`).join('');
+const lb=axes.map(a=>`<text x="${a.Lb[0].toFixed(1)}" y="${(a.Lb[1]+5).toFixed(1)}" text-anchor="middle">${a.t}</text>`).join('');
+return `<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="${p.n}: куб с окружностями на гранях">${ax}${faces.join('')}${lb}</svg>`;
+};
+const axoBox=document.getElementById('axo');
+if(axoBox)axoBox.innerHTML=AXO.map(p=>`<figure>${axoSvg(p)}<figcaption><b>${p.n}</b>${p.d}</figcaption></figure>`).join('');
 const L='stroke="currentColor" fill="none"';
 const svg=(w,h,b)=>`<svg class="qimg" viewBox="0 0 ${w} ${h}" overflow="visible" style="max-width:${w}px" aria-hidden="true">${b}</svg>`;
 const T=(x,y,s,a='')=>`<text x="${x}" y="${y}" ${a}>${s}</text>`;
@@ -483,6 +546,7 @@ pline:svg(300,160,`<g ${L}><path d="M20 85H280" stroke-width="1.2"/><path d="M15
 tri:svg(300,150,`<g ${L} stroke-width="2.2"><path d="M40 120H240V30"/><path d="M40 120L240 30" style="stroke:var(--red)"/></g>${T(140,142,'A₁B₁',C)}${T(248,80,'Δz')}${T(128,64,'?','style="fill:var(--red);font-weight:700;font-size:20px"')}`),
 coneP:cone('M200 172.5L125 41',206,174),
 coneE:cone('M73 123L203 61',208,60),
+fdim:svg(240,160,`<g ${L} stroke-width="2"><path d="M80 120V20M80 120H220M80 120L150 50"/><path d="M120 120A40 40 0 0 0 108 92" stroke-width="1"/></g>${T(88,26,'z')}${T(214,140,'x')}${T(156,48,'y')}${T(130,108,'45°')}`),
 iso:svg(240,170,`<g ${L} stroke-width="2"><path d="M120 95V15M120 95L50 135M120 95L190 135"/></g>${T(127,22,'z')}${T(38,152,'x')}${T(192,152,'y')}${T(70,82,'120°',C)}${T(170,82,'120°',C)}${T(120,150,'120°',C)}`),
 format:svg(300,190,`<g ${L}><rect x="10" y="10" width="280" height="170" stroke-width="1"/><rect x="60" y="20" width="220" height="150" stroke-width="2.6"/><rect x="180" y="135" width="100" height="35" stroke-width="2"/><path d="M10 95H60" stroke-width="1"/></g><path d="M10 95l9-4v8zM60 95l-9-4v8z" fill="currentColor"/>${T(35,86,'?',C+' style="font-weight:700;font-size:18px"')}${T(230,157,'надпись',C)}`),
 half:svg(300,170,`<defs><pattern id="qph" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor"/></pattern></defs><rect x="175" y="30" width="65" height="110" fill="url(#qph)"/><g ${L} stroke-width="2.6"><path d="M150 30H60V140H150M175 30H240V140H175Z"/></g><path d="M150 15V155" ${L} stroke-width="1" ${AX}/>`),
@@ -533,13 +597,20 @@ const Q=[
 {k:'one',pic:'coneE',q:'Какая фигура в сечении конуса плоскостью α?',o:['Эллипс','Парабола','Гипербола','Окружность'],a:0,why:'Плоскость пересекает все образующие и не ⟂ оси → эллипс.'},
 {k:'one',q:'Какая фигура в сечении сферы любой плоскостью?',o:['Окружность','Эллипс','Парабола','Зависит от угла'],a:0,why:'На проекции может выглядеть эллипсом, но на самом деле это окружность.'},
 {k:'one',pic:'iso',q:'Какая аксонометрическая проекция задана этими осями?',o:['Прямоугольная изометрия','Прямоугольная диметрия','Фронтальная диметрия','Фронтальная изометрия'],a:0,why:'Все углы между осями по 120°.'},
+{k:'one',pic:'fdim',q:'Какая аксонометрия задана этими осями (по оси y размеры уменьшают вдвое)?',o:['Фронтальная диметрия','Прямоугольная диметрия','Прямоугольная изометрия','Горизонтальная изометрия'],a:0,why:'x горизонтально, z вертикально, y под 45° с коэффициентом 0,5.'},
+{k:'many',q:'В каких аксонометриях окружность во фронтальной плоскости остаётся окружностью?',o:['Фронтальная диметрия','Фронтальная изометрия','Прямоугольная изометрия','Прямоугольная диметрия'],a:[0,1],why:'У фронтальных проекций плоскость XOZ не искажается.'},
+{k:'one',q:'Под каким углом к горизонтали проходит ось x в прямоугольной диметрии?',o:['7°10′','41°25′','30°','45°'],a:0,why:'Ось y — под 41°25′. Строят уклонами 1:8 и 7:8.'},
+{k:'text',q:'Точный (действительный) коэффициент искажения в прямоугольной изометрии?',a:['0,82'],why:'Вместо 0,82 берут 1, поэтому изображение больше в 1,22 раза.'},
+{k:'one',q:'Чему равна большая ось эллипса в прямоугольной изометрии (приведённые коэффициенты, d — диаметр)?',o:['1,22d','1,06d','d','0,71d'],a:0,why:'Малая ось — 0,71d. В диметрии большая ось 1,06d.'},
+{k:'one',q:'Как проводят линии штриховки в аксонометрии?',o:['Параллельно диагоналям квадратов, построенных на осях','Всегда под 45° к рамке','Параллельно оси x','В аксонометрии не штрихуют'],a:0,why:'В диметрии по оси y для «квадрата» откладывают половину.'},
+{k:'many',q:'Что верно для аксонометрии?',o:['Обычно вырезают переднюю четверть детали','Рёбра жёсткости в разрезе штрихуют','Размеры откладывают вдоль осей или параллельно им','Окружность в прямоугольной изометрии остаётся окружностью'],a:[0,1,2],why:'В прямоугольной изометрии окружность всегда превращается в эллипс.'},
 {k:'text',q:'Приведённый коэффициент по оси y в прямоугольной диметрии?',a:['0,5','1/2'],why:'По x и z — 1, по y — 0,5.'}
 ];
 const TAG={one:'Один ответ',many:'Несколько ответов',text:'Свой ответ'};
 const box=document.getElementById('qs'),sc=document.getElementById('score'),bg=document.getElementById('bg'),br=document.getElementById('br'),ob=document.getElementById('onlyBad');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAT={a:'а',c:'с',e:'е',o:'о',p:'р',x:'х'};
-const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[aceopx]/g,c=>LAT[c]).replace(/,/g,'.').replace(/мм|°|градус\S*|\s/g,'').replace(/\.$/,'');
+const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[aceopx]/g,c=>LAT[c]).replace(/,/g,'.').replace(/мм|°|′|'|градус\S*|\s/g,'').replace(/\.$/,'');
 const qn=document.getElementById('qn');if(qn)qn.textContent=Q.length;
 let set=Q.map((_,i)=>i),res={};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
