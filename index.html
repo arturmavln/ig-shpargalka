@@ -117,7 +117,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="wrap first">
 <div>
 <h1>Инженерная графика: всё для теста за один вечер</h1>
-<p class="lead">18 тем из списка преподавателя и разбор задач рабочей тетради: в каждой теме только то, что спрашивают в тестах, и типичная ловушка. В конце тест с картинками (вопросов: <span id="qn">72</span>): один ответ, несколько ответов и свой ответ.</p>
+<p class="lead">18 тем из списка преподавателя и разбор задач рабочей тетради: в каждой теме только то, что спрашивают в тестах, и типичная ловушка. В конце тест с картинками (вопросов: <span id="qn">76</span>): один ответ, несколько ответов и свой ответ.</p>
 <ol class="plan">
 <li><b class="t">40 м</b><span>Прочитай карточки. Таблицы и схемы важнее текста.</span></li>
 <li><b class="t">30 м</b><span>Если тема не заходит, включи видео по ссылке «▶» в её карточке.</span></li>
@@ -592,6 +592,20 @@ footer{color:var(--mute);font-size:14px}
 <li>Вырез в сфере или конусе: каждая плоскость выреза даёт свою линию. На сфере это окружность, на конусе окружность, гипербола или образующие. Строй по опорным точкам и не забудь видимость (№77, №78).</li>
 </ul>
 </article>
+<article class="card"><h3><span>9</span>Видимость по конкурирующим точкам</h3>
+<div id="visfig"></div>
+<p style="margin:0">Конкурирующие точки лежат на одном проецирующем луче, поэтому на одной проекции сливаются. <b>Видимость на одной проекции определяют по другой.</b></p>
+<div class="tbl"><table><tr><th>Совпали на</th><th>Смотрим на</th><th>Видна точка</th></tr>
+<tr><td>П2: 1₂ ≡ 2₂</td><td>П1</td><td>которая ближе к нам: больше y, на П1 дальше от оси</td></tr>
+<tr><td>П1: 3₁ ≡ 4₁</td><td>П2</td><td>которая выше: больше z, на П2 дальше от оси вверх</td></tr>
+</table></div>
+<ol style="margin:0;padding-left:20px">
+<li>Найди, где пересекаются проекции, например a₂ и b₂. Поставь там две точки: 1 на a, 2 на b.</li>
+<li>Опусти линию связи на другую проекцию и найди 1₁ и 2₁.</li>
+<li>Чья точка дальше от оси, та прямая в этом месте и видна. Вторую рисуют штриховой.</li>
+</ol>
+<p class="trap"><b>Прямая и треугольник:</b> точка пересечения K делит прямую на видимую и невидимую части. Проверь одну пару конкурирующих точек (прямая и сторона треугольника), а за точкой K видимость меняется. Для П1 и П2 проверяй отдельно: на схеме выше на П2 видна b, а на П1 видна a.</p>
+</article>
 </div></div></section>
 
 <section class="band" id="quiz"><div class="wrap">
@@ -630,6 +644,15 @@ return `<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFi
 };
 const axoBox=document.getElementById('axo');
 if(axoBox)axoBox.innerHTML=AXO.map(p=>`<figure>${axoSvg(p)}<figcaption><b>${p.n}</b>${p.d}</figcaption></figure>`).join('');
+const visSvg=dash=>{
+const L2=(x0,y0,x1,y1,dx0,dx1)=>{const y=x=>y0+(y1-y0)*(x-x0)/(x1-x0);const P=x=>x+' '+y(x).toFixed(1);
+if(!dash||dx0===undefined)return `<path d="M${P(x0)}L${P(x1)}" stroke-width="2.4"/>`;
+return `<path d="M${P(x0)}L${P(dx0)}M${P(dx1)}L${P(x1)}" stroke-width="2.4"/><path d="M${P(dx0)}L${P(dx1)}" stroke-width="1.3" stroke-dasharray="6 4"/>`};
+const t=(x,y,v,c='')=>`<text x="${x}" y="${y}"${c}>${v}</text>`;
+return `<svg class="qimg" viewBox="0 0 360 230" style="max-width:420px" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M10 120H350" stroke-width="1.2"/><path d="M180 67.7V180M154.4 60.8V173.6" stroke-width=".8" stroke-dasharray="4 3"/>${L2(40,30,300,100,160,200)}<path d="M60 100L320 30" stroke-width="2.4"/>${L2(40,200,300,140)}${L2(60,150,320,215,135,175)}</g>
+<g style="fill:var(--blue)"><circle cx="180" cy="67.7" r="3.5"/><circle cx="180" cy="167.7" r="3.5"/><circle cx="180" cy="180" r="3.5"/><circle cx="154.4" cy="60.8" r="3.5"/><circle cx="154.4" cy="74.6" r="3.5"/><circle cx="154.4" cy="173.6" r="3.5"/></g>
+${t(14,114,'x')}${t(306,106,'a₂')}${t(326,34,'b₂')}${t(306,146,'a₁')}${t(326,222,'b₁')}${t(188,90,'1₂≡2₂')}${t(158,52,'3₂')}${t(136,94,'4₂')}${t(184,156,'1₁')}${t(186,198,'2₁')}${t(100,200,'3₁≡4₁')}</svg>`};
+const vf=document.getElementById('visfig');if(vf)vf.innerHTML=visSvg(true);
 const L='stroke="currentColor" fill="none"';
 const svg=(w,h,b)=>`<svg class="qimg" viewBox="0 0 ${w} ${h}" overflow="visible" style="max-width:${w}px" aria-hidden="true">${b}</svg>`;
 const T=(x,y,s,a='')=>`<text x="${x}" y="${y}" ${a}>${s}</text>`;
@@ -641,6 +664,7 @@ const PIC={
 q4:svg(300,160,`<g ${L}><path d="M20 70H280" stroke-width="1.2"/><path d="M150 105V140" stroke-width=".9" stroke-dasharray="5 4"/></g><g style="fill:var(--blue)"><circle cx="150" cy="105" r="4.5"/><circle cx="150" cy="140" r="4.5"/></g>${T(22,62,'x')}${T(158,109,'A₂')}${T(158,152,'A₁')}`),
 perp:svg(300,175,`<g ${L}><path d="M20 82H280" stroke-width="1.2"/><path d="M120 45V130" stroke-width=".9" stroke-dasharray="5 4"/><path d="M40 45H210M40 150L200 110M90 24L170 80M108 82L130 170" stroke-width="2.2"/><path d="M127.8 128.1L129.7 135.8L121.9 137.8" stroke-width="1.2"/></g>${T(22,76,'x')}${T(214,50,'b₂')}${T(176,82,'a₂')}${T(204,114,'b₁')}${T(134,170,'a₁')}`),
 traces:svg(300,175,`<g ${L}><path d="M20 90H280" stroke-width="1.2"/><path d="M170 90V12M170 90L60 165" stroke-width="2.4"/></g><circle cx="170" cy="90" r="3.5" fill="currentColor"/>${T(22,82,'x')}${T(178,24,'f⁰Σ')}${T(40,160,'h⁰Σ')}${T(176,108,'Σx')}`),
+vis:visSvg(false),
 lines:svg(320,130,`<g ${L}><path d="M40 20H300" stroke-width="3"/><path d="M40 50H300" stroke-width="1.4" stroke-dasharray="10 5"/><path d="M40 80H300" stroke-width="1" stroke-dasharray="24 5 3 5"/><path d="M40 110q16-9 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0" stroke-width="1"/></g>${T(12,25,'1')}${T(12,55,'2')}${T(12,85,'3')}${T(12,115,'4')}`),
 hatch:svg(330,125,`<defs><pattern id="qpm" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor"/></pattern><pattern id="qpn" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8M0 0H8" stroke="currentColor"/></pattern><pattern id="qpl" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M3 4H11" stroke="currentColor"/></pattern></defs><rect x="20" y="10" width="80" height="80" fill="url(#qpm)" stroke="currentColor" stroke-width="2.5"/><rect x="125" y="10" width="80" height="80" fill="url(#qpn)" stroke="currentColor" stroke-width="2.5"/><rect x="230" y="10" width="80" height="80" fill="url(#qpl)" stroke="currentColor" stroke-width="2.5"/>${T(60,115,'А',C)}${T(165,115,'Б',C)}${T(270,115,'В',C)}`),
 views:svg(330,190,`<g ${L} stroke-width="1.3"><rect x="125" y="70" width="80" height="50" stroke-width="2.6"/><rect x="220" y="70" width="60" height="50"/><rect x="125" y="135" width="80" height="45"/><rect x="50" y="70" width="60" height="50"/><rect x="125" y="10" width="80" height="45"/></g>${T(165,100,'Спереди',C+' font-weight="700"')}${T(250,100,'1',C)}${T(165,162,'2',C)}${T(80,100,'3',C)}${T(165,37,'4',C)}`),
@@ -710,6 +734,10 @@ const Q=[
 {k:'one',q:'Как проводят линии штриховки в аксонометрии?',o:['Параллельно диагоналям квадратов, построенных на осях','Всегда под 45° к рамке','Параллельно оси x','В аксонометрии не штрихуют'],a:0,why:'В диметрии по оси y для «квадрата» откладывают половину.'},
 {k:'many',q:'Что верно для аксонометрии?',o:['Обычно вырезают переднюю четверть детали','Рёбра жёсткости в разрезе штрихуют','Размеры откладывают вдоль осей или параллельно им','Окружность в прямоугольной изометрии остаётся окружностью'],a:[0,1,2],why:'В прямоугольной изометрии окружность всегда превращается в эллипс.'},
 {k:'text',q:'Приведённый коэффициент по оси y в прямоугольной диметрии?',a:['0,5','1/2'],why:'По x и z — 1, по y — 0,5.'},
+{rt:1,k:'one',pic:'vis',q:'1 ∈ a, 2 ∈ b, проекции 1₂ и 2₂ совпали. Какая прямая видна на П2 в этом месте?',o:['b','a','обе видны','нельзя определить'],a:0,why:'Смотрим на П1: 2₁ дальше от оси x, значит точка 2 ближе к нам, и видна прямая b.'},
+{rt:1,k:'one',pic:'vis',q:'3 ∈ a, 4 ∈ b, проекции 3₁ и 4₁ совпали. Какая прямая видна на П1 в этом месте?',o:['a','b','обе видны','нельзя определить'],a:0,why:'Смотрим на П2: 3₂ выше, чем 4₂, значит точка 3 выше, и видна прямая a.'},
+{rt:1,k:'one',q:'Проекции двух точек совпали на П1. Какая из точек видна на П1?',o:['Та, что выше (больше z)','Та, что ближе к нам (больше y)','Та, что левее (больше x)','Обе'],a:0,why:'На П1 смотрим сверху, поэтому видна более высокая точка. Сравниваем по П2.'},
+{rt:1,k:'text',q:'Видимость на фронтальной проекции (П2) определяют по какой проекции? Ответ: П1 или П3.',a:['П1','горизонтальной','горизонтальная'],why:'Совпали на П2 → смотрим на П1, кто дальше от оси x (ближе к нам).'},
 {rt:1,k:'text',pic:'q4',q:'В какой четверти находится точка A?',a:['IV','4','четвертой','четвертая','четвертый'],why:'Обе проекции под осью x: y > 0, z < 0 — IV четверть.'},
 {rt:1,k:'one',q:'В каком октанте все координаты точки отрицательны?',o:['VII','I','III','V'],a:0,why:'Как записано в тетради (№3): VII октант.'},
 {rt:1,k:'one',q:'Где находится горизонтальная проекция точки, лежащей в плоскости П2?',o:['На оси x','Совпадает с фронтальной проекцией','Ниже оси на расстоянии z','Над осью x'],a:0,why:'Точка в П2 → y = 0 → A₁ на оси x (№2).'},
